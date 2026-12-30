@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministérios de Música — Paróquia Nossa Senhora das Dores</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/img/logo.jpg" alt="Brasão Ministérios de Música" class="brand-logo">
+        <div>
+          <h1>Ministérios de Música</h1>
+          <span>Paróquia Nossa Senhora das Dores</span>
+        </div>
+      </a>
+      <a href="/admin" class="nav-link">Área do Administrador</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">Repertório Mensal • Somente Leitura</span>
+      <h2>Além das Notas</h2>
+      <p>Formação, fé e compromisso para o Ministério de Música Paroquial. Consulte as sugestões de músicas do mês, letras e vídeos de referência para cantores e músicos.</p>
+      <p class="hero-quote">Porque servir a Deus também é cantar! — Santa Cecília, rogai por nós.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-bar">
+      <h2 class="section-title" id="currentMonthHeading">Repertório do Mês</h2>
+      <div class="filter-group">
+        <label for="monthFilter"><strong>Mês:</strong></label>
+        <select id="monthFilter"></select>
+      </div>
+    </div>
+
+    <div id="songsContainer" class="songs-grid">
+      <div class="empty-state">Carregando repertório...</div>
+    </div>
+
+    <section class="panel" id="sugestoes">
+      <h2>Sugestões dos Membros</h2>
+      <p class="panel-subtitle">
+        Viu algum ajuste de tom, quer sugerir uma música ou deixar uma observação sobre o repertório? Envie sua mensagem abaixo para o administrador analisar.
+      </p>
+
+      <form id="suggestionForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="authorName">Seu nome (cantor ou tocador)</label>
+            <input type="text" id="authorName" maxlength="80" placeholder="Ex.: Maria Clara" required>
+          </div>
+          <div class="field">
+            <label for="suggestionSong">Sobre qual música? (opcional)</label>
+            <select id="suggestionSong">
+              <option value="">Sugestão geral para o mês</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="suggestionMessage">Sua sugestão ou observação</label>
+          <textarea id="suggestionMessage" rows="3" maxlength="1000" placeholder="Escreva sua sugestão para o ministério..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar sugestão</button>
+        <p id="suggestionFeedback" class="feedback"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="songModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="modalMoment" class="badge"></span>
+          <h2 id="modalTitle" style="margin-top:8px; color:#07102b;"></h2>
+          <p id="modalMeta" class="song-artist"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-outline" type="button">Fechar</button>
+      </div>
+
+      <div id="modalNotes" class="song-notes hidden"></div>
+      <div id="modalVideo"></div>
+      <div id="modalLyrics" class="lyrics-box"></div>
+
+      <div class="card-actions">
+        <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold hidden">
+          Abrir no YouTube
+        </a>
+        <button id="modalSuggestBtn" type="button" class="btn btn-primary">
+          Enviar sugestão sobre esta música
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <strong>Ministérios de Música</strong> — Paróquia Nossa Senhora das Dores • Santa Cecília, rogai por nós
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

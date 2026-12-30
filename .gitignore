@@ -1,0 +1,26 @@
+# Dependências e build
+node_modules/
+dist/
+
+# Variáveis de ambiente (segredos)
+.env
+.env.*
+!.env.example
+
+# Banco de dados SQLite e arquivos temporários
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

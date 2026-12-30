@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel ADM — Ministérios de Música</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/img/logo.jpg" alt="Brasão Ministérios de Música" class="brand-logo">
+        <div>
+          <h1>Painel do Administrador</h1>
+          <span>Paróquia Nossa Senhora das Dores</span>
+        </div>
+      </a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/" class="nav-link">Ver site público</a>
+        <button id="logoutBtn" class="nav-link hidden" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login -->
+    <section id="loginSection" class="panel login-box">
+      <h2>Entrar como Administrador</h2>
+      <p class="panel-subtitle">Apenas o administrador pode cadastrar, editar ou excluir músicas e gerenciar sugestões.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Senha</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+        <p id="loginFeedback" class="feedback"></p>
+      </form>
+    </section>
+
+    <!-- Painel logado -->
+    <div id="adminDashboard" class="hidden">
+      <section class="panel" style="margin-top:0;">
+        <h2 id="formHeading">Adicionar Música ao Repertório</h2>
+        <p class="panel-subtitle">As alterações ficam visíveis imediatamente para todos os membros do ministério.</p>
+
+        <form id="songForm">
+          <input type="hidden" id="songId">
+          <div class="form-grid">
+            <div class="field">
+              <label for="songTitle">Título da música *</label>
+              <input type="text" id="songTitle" required>
+            </div>
+            <div class="field">
+              <label for="songMoment">Momento litúrgico *</label>
+              <select id="songMoment" required>
+                <option value="Entrada">Entrada</option>
+                <option value="Ato Penitencial">Ato Penitencial</option>
+                <option value="Glória">Glória</option>
+                <option value="Salmo">Salmo</option>
+                <option value="Aclamação">Aclamação</option>
+                <option value="Ofertório">Ofertório</option>
+                <option value="Santo">Santo</option>
+                <option value="Comunhão">Comunhão</option>
+                <option value="Ação de Graças">Ação de Graças</option>
+                <option value="Final">Final</option>
+                <option value="Adoração">Adoração</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="songMonth">Mês de referência *</label>
+              <input type="month" id="songMonth" required>
+            </div>
+            <div class="field">
+              <label for="songKey">Tom (ex.: G, Dm, C#m)</label>
+              <input type="text" id="songKey" maxlength="12">
+            </div>
+            <div class="field">
+              <label for="songArtist">Intérprete / Referência</label>
+              <input type="text" id="songArtist">
+            </div>
+            <div class="field">
+              <label for="songYoutube">Link do vídeo no YouTube</label>
+              <input type="url" id="songYoutube" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="songNotes">Orientações para cantores e tocadores</label>
+            <input type="text" id="songNotes" placeholder="Ex.: Entrada suave no violão, refrão com duas vozes">
+          </div>
+
+          <div class="field">
+            <label for="songLyrics">Letra *</label>
+            <textarea id="songLyrics" rows="7" required></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-gold" id="saveSongBtn">Publicar música</button>
+            <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">Cancelar edição</button>
+          </div>
+          <p id="songFeedback" class="feedback"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Músicas Publicadas</h2>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Momento</th>
+                <th>Título</th>
+                <th>Tom</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="songsTableBody">
+              <tr><td colspan="5">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Sugestões Recebidas dos Membros</h2>
+        <p class="panel-subtitle">Acompanhe o que os cantores e tocadores sugeriram e marque o andamento.</p>
+        <div id="suggestionsList">Carregando...</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
