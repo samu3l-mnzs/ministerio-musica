@@ -12,7 +12,11 @@ export interface AuthRequest extends Request {
 }
 
 export function getJwtSecret(): string {
-  return process.env.JWT_SECRET || 'chave-desenvolvimento-troque-no-env';
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error('Defina JWT_SECRET no .env com pelo menos 32 caracteres.');
+  }
+  return secret;
 }
 
 export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction): void {

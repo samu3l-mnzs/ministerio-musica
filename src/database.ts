@@ -54,11 +54,7 @@ export async function getDb(): Promise<Database> {
   `);
 
   const adminUser = (process.env.ADMIN_USER || 'admin').trim();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-
-  if (!process.env.ADMIN_PASSWORD) {
-    console.warn('AVISO: ADMIN_PASSWORD não definida no .env. Usando senha temporária "admin123".');
-  }
+  const adminPassword = process.env.ADMIN_PASSWORD || '';
 
   const existingAdmin = await db.get<{ id: number }>(
     'SELECT id FROM users WHERE username = ?',
@@ -66,6 +62,9 @@ export async function getDb(): Promise<Database> {
   );
 
   if (!existingAdmin) {
+    if (adminPassword.length < 12) {
+      throw new Error('Defina ADMIN_PASSWORD no .env com pelo menos 12 caracteres.');
+    }
     const hash = await bcrypt.hash(adminPassword, 10);
     await db.run(
       'INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)',
