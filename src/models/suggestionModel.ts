@@ -15,12 +15,13 @@ export interface Suggestion {
 
 export async function listSuggestions(): Promise<Suggestion[]> {
   const db = await getDb();
-  return db.all<Suggestion[]>(
+  const { rows } = await db.query<Suggestion>(
     `SELECT sg.*, s.title AS song_title, s.month_ref AS song_month_ref
      FROM suggestions sg
      LEFT JOIN songs s ON s.id = sg.song_id
      ORDER BY sg.created_at DESC, sg.id DESC`
   );
+  return rows;
 }
 
 export async function createSuggestion(input: {
@@ -29,24 +30,17 @@ export async function createSuggestion(input: {
   message: string;
 }): Promise<Suggestion> {
   const db = await getDb();
-  const result = await db.run(
-    'INSERT INTO suggestions (song_id, author_name, message) VALUES (?, ?, ?)',
+  const { rows } = await db.query<Suggestion>(
+    `WITH nova AS (
+       INSERT INTO suggestions (song_id, author_name, message) VALUES ($1, $2, $3)
+       RETURNING *
+     )
+     SELECT nova.*, s.title AS song_title, s.month_ref AS song_month_ref
+     FROM nova
+     LEFT JOIN songs s ON s.id = nova.song_id`,
     [input.song_id, input.author_name, input.message]
   );
-
-  if (result.lastID === undefined) {
-    throw new Error('Falha ao registrar sugestão.');
-  }
-
-  const created = await db.get<Suggestion>(
-    `SELECT sg.*, s.title AS song_title, s.month_ref AS song_month_ref
-     FROM suggestions sg
-     LEFT JOIN songs s ON s.id = sg.song_id
-     WHERE sg.id = ?`,
-    [result.lastID]
-  );
-  if (!created) throw new Error('Sugestão criada não encontrada.');
-  return created;
+  return rows[0];
 }
 
 export async function updateSuggestionStatus(
@@ -54,12 +48,12 @@ export async function updateSuggestionStatus(
   status: SuggestionStatus
 ): Promise<boolean> {
   const db = await getDb();
-  const result = await db.run('UPDATE suggestions SET status = ? WHERE id = ?', [status, id]);
-  return (result.changes ?? 0) > 0;
+  const result = await db.query('UPDATE suggestions SET status = $1 WHERE id = $2', [status, id]);
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function deleteSuggestion(id: number): Promise<boolean> {
   const db = await getDb();
-  const result = await db.run('DELETE FROM suggestions WHERE id = ?', [id]);
-  return (result.changes ?? 0) > 0;
+  const result = await db.query('DELETE FROM suggestions WHERE id = $1', [id]);
+  return (result.rowCount ?? 0) > 0;
 }

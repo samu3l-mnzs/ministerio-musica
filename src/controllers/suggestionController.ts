@@ -12,7 +12,7 @@ const VALID_STATUS: SuggestionStatus[] = ['pendente', 'lida', 'aprovada'];
 
 function parseId(raw: string): number | null {
   const id = Number(raw);
-  return Number.isInteger(id) && id > 0 ? id : null;
+  return Number.isInteger(id) && id > 0 && id <= 2147483647 ? id : null;
 }
 
 export async function getAll(_req: Request, res: Response): Promise<void> {

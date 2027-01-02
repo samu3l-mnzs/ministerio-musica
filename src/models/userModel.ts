@@ -9,8 +9,9 @@ export interface User {
 
 export async function findUserByUsername(username: string): Promise<User | undefined> {
   const db = await getDb();
-  return db.get<User>(
-    'SELECT id, username, password_hash, role FROM users WHERE username = ?',
+  const { rows } = await db.query<User>(
+    'SELECT id, username, password_hash, role FROM users WHERE username = $1',
     [username]
   );
+  return rows[0];
 }

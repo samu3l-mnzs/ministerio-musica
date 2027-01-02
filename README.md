@@ -22,7 +22,7 @@ O acesso é dividido em dois perfis:
 ## Tecnologias
 
 * **Back-end:** Node.js, TypeScript, Express (arquitetura MVC)
-* **Banco de dados:** SQLite (`sqlite` + `sqlite3`)
+* **Banco de dados:** PostgreSQL (`pg`)
 * **Autenticação e segurança:** JWT (`jsonwebtoken`), hash de senha com `bcryptjs`, variáveis de ambiente com `dotenv`, consultas SQL parametrizadas e escape de HTML no front-end (`escapeHtml`)
 * **Front-end:** HTML5, CSS3 e JavaScript puro
 
@@ -47,7 +47,7 @@ ministerio-musica/
 │       └── banner.jpg      # Banner "Além das Notas"
 └── src/
     ├── server.ts           # Entrada da aplicação Express
-    ├── database.ts         # Conexão SQLite, schema e seed inicial
+    ├── database.ts         # Conexão PostgreSQL, schema e seed inicial
     ├── middlewares/
     │   └── authMiddleware.ts
     ├── models/
@@ -118,7 +118,9 @@ ADMIN_USER=admin
 ADMIN_PASSWORD=troque_esta_senha_forte
 ```
 
-> Na primeira execução, o servidor cria automaticamente o banco `data/ministerio.db`, as tabelas e o usuário administrador com a senha definida em `ADMIN_PASSWORD`. Se precisar trocar a senha inicial em ambiente local, apague `data/ministerio.db` e reinicie o servidor.
+> Informe em `DATABASE_URL` a conexão de um banco PostgreSQL já criado. Na primeira execução, o servidor cria as tabelas e o usuário administrador com a senha de `ADMIN_PASSWORD`. Para trocar a senha, execute `DELETE FROM users;` no banco e reinicie o servidor.
+>
+> Quem usava a versão com SQLite pode copiar os dados com `npm run build && npm run migrar`.
 
 ### 3. Inicie o servidor
 
@@ -145,5 +147,5 @@ npm start
 * Permissões validadas no servidor via middleware `requireAdmin` (não apenas na interface).
 * Senhas armazenadas como hash com `bcryptjs`.
 * `.env`, `data/`, `*.db*`, `dist/` e `node_modules/` ignorados no `.gitignore`.
-* Chaves estrangeiras ativas no SQLite (`ON DELETE SET NULL` em `suggestions.song_id` para preservar o histórico caso uma música seja excluída).
+* Chaves estrangeiras no PostgreSQL (`ON DELETE SET NULL` em `suggestions.song_id` para preservar o histórico caso uma música seja excluída).
 * Ao publicar na internet, utilize HTTPS e mantenha `JWT_SECRET` e `ADMIN_PASSWORD` configurados no ambiente.

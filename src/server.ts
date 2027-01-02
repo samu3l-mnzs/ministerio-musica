@@ -9,6 +9,8 @@ import songRoutes from './routes/songRoutes';
 import suggestionRoutes from './routes/suggestionRoutes';
 
 const app = express();
+// Necessário atrás do proxy da hospedagem, para o limite valer por visitante
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
 const publicDir = path.join(process.cwd(), 'public');
 

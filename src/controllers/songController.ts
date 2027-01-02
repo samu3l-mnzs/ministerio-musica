@@ -13,7 +13,7 @@ const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 function parseId(raw: string): number | null {
   const id = Number(raw);
-  return Number.isInteger(id) && id > 0 ? id : null;
+  return Number.isInteger(id) && id > 0 && id <= 2147483647 ? id : null;
 }
 
 function validateSongBody(body: Record<string, unknown>): { data?: SongInput; error?: string } {
